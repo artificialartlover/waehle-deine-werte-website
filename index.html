@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Wähle deine Werte</title>
+<meta name="robots" content="noindex, nofollow">
+<style>
+  :root {
+    --bg: #FFFFFF;
+    --text: #202020;
+    --text-soft: #626262;
+    --card: #F3F3F1;
+    --line: #D7D7D2;
+  }
+  * { box-sizing: border-box; }
+  html, body {
+    margin: 0;
+    padding: 0;
+    background: var(--bg);
+    color: var(--text);
+    font-family: Arial, "Helvetica Neue", Helvetica, sans-serif;
+    min-height: 100%;
+  }
+  body {
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 24px;
+  }
+  .wrap {
+    width: 100%;
+    max-width: 440px;
+  }
+  .wortmarke {
+    font-weight: bold;
+    font-size: 1.6rem;
+    letter-spacing: -0.01em;
+    text-align: center;
+    margin: 0 0 8px 0;
+    color: var(--text);
+  }
+  .claim {
+    text-align: center;
+    color: var(--text-soft);
+    font-size: 0.95rem;
+    margin: 0 0 32px 0;
+  }
+  .card {
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    padding: 32px 28px;
+  }
+  .card h1 {
+    font-size: 1.1rem;
+    margin: 0 0 12px 0;
+    font-weight: bold;
+  }
+  .card p {
+    font-size: 0.92rem;
+    line-height: 1.5;
+    color: var(--text-soft);
+    margin: 0 0 24px 0;
+  }
+  label {
+    display: block;
+    font-size: 0.85rem;
+    font-weight: bold;
+    margin-bottom: 6px;
+  }
+  input[type="email"] {
+    width: 100%;
+    padding: 12px 14px;
+    font-size: 0.95rem;
+    font-family: inherit;
+    border: 1px solid var(--line);
+    border-radius: 8px;
+    background: #FFFFFF;
+    color: var(--text);
+    margin-bottom: 14px;
+  }
+  input[type="email"]:focus {
+    outline: 2px solid var(--text);
+    outline-offset: 1px;
+  }
+  button {
+    width: 100%;
+    padding: 12px 14px;
+    font-size: 0.95rem;
+    font-family: inherit;
+    font-weight: bold;
+    background: var(--text);
+    color: #FFFFFF;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+  }
+  button:hover { opacity: 0.9; }
+  .error {
+    color: #8a2f27;
+    font-size: 0.85rem;
+    margin: 10px 0 0 0;
+    min-height: 1.1em;
+  }
+  .status {
+    text-align: center;
+    color: var(--text-soft);
+    font-size: 0.8rem;
+    margin-top: 20px;
+  }
+  .inner {
+    display: none;
+  }
+  .inner.visible {
+    display: block;
+  }
+  .gate.hidden {
+    display: none;
+  }
+  .inner h2 {
+    font-size: 1.1rem;
+    margin: 0 0 12px 0;
+  }
+  .inner p {
+    font-size: 0.92rem;
+    line-height: 1.6;
+    color: var(--text-soft);
+  }
+  .logout {
+    background: none;
+    border: none;
+    color: var(--text-soft);
+    font-size: 0.8rem;
+    text-decoration: underline;
+    cursor: pointer;
+    padding: 0;
+    width: auto;
+    font-weight: normal;
+    margin-top: 20px;
+  }
+</style>
+</head>
+<body>
+  <div class="wrap">
+    <p class="wortmarke">Wähle deine Werte</p>
+    <p class="claim">Taten statt leerer Worte</p>
+
+    <div class="card gate" id="gate">
+      <h1>Diese Seite ist noch im Aufbau</h1>
+      <p>Das Konzept von „Wähle deine Werte&rdquo; wird gerade ausgearbeitet. Der Zugang ist aktuell auf die Projektverantwortliche beschränkt.</p>
+      <form id="gate-form" novalidate>
+        <label for="email">E-Mail-Adresse</label>
+        <input type="email" id="email" name="email" placeholder="name@beispiel.de" autocomplete="email" required>
+        <button type="submit">Zugang anfragen</button>
+        <p class="error" id="error" role="alert"></p>
+      </form>
+    </div>
+
+    <div class="card inner" id="inner">
+      <h2>Willkommen zurück</h2>
+      <p>Hier entsteht in Kürze die Projektseite von „Wähle deine Werte&rdquo; &ndash; mit Idee, Ablauf, Methode und aktuellem Projektstand. Diese Zwischenseite ist nur ein Platzhalter, solange das Konzept noch nicht fertig ausgearbeitet ist.</p>
+      <button type="button" class="logout" id="logout">Zugang zurücksetzen</button>
+    </div>
+
+    <p class="status">Studienprojekt im Aufbau &middot; www.wähle-deine-werte.de</p>
+  </div>
+
+<script>
+(function () {
+  // Zugangsbeschränkung per E-Mail-Adresse.
+  //
+  // Wichtiger Hinweis: Dies ist eine einfache Zugangsschranke für eine
+  // Zwischenseite, KEINE echte Authentifizierung. Der Seitenquelltext ist
+  // öffentlich einsehbar (GitHub Pages ist ein rein statisches Hosting ohne
+  // Server-Backend). Der erlaubte Wert liegt hier nur als Hash vor, damit er
+  // nicht im Klartext im Quelltext steht - das schützt aber nicht vor jemandem,
+  // der gezielt danach sucht. Für echte Zugriffskontrolle (z.B. bei sensiblen
+  // Inhalten) wäre ein Server-Backend nötig.
+  var ALLOWED_HASH = "1dc4b6a313e6011903f6af6518be819c59c476bb40b659a2e24fb1c11c008941";
+
+  var gate = document.getElementById("gate");
+  var inner = document.getElementById("inner");
+  var form = document.getElementById("gate-form");
+  var emailInput = document.getElementById("email");
+  var errorEl = document.getElementById("error");
+  var logoutBtn = document.getElementById("logout");
+  var STORAGE_KEY = "wdw_zugang_ok";
+
+  function showInner() {
+    gate.classList.add("hidden");
+    inner.classList.add("visible");
+  }
+  function showGate() {
+    inner.classList.remove("visible");
+    gate.classList.remove("hidden");
+  }
+
+  async function sha256Hex(text) {
+    var enc = new TextEncoder().encode(text);
+    var buf = await crypto.subtle.digest("SHA-256", enc);
+    return Array.from(new Uint8Array(buf)).map(function (b) {
+      return b.toString(16).padStart(2, "0");
+    }).join("");
+  }
+
+  try {
+    if (localStorage.getItem(STORAGE_KEY) === "1") {
+      showInner();
+    }
+  } catch (e) { /* localStorage evtl. nicht verfügbar */ }
+
+  form.addEventListener("submit", async function (ev) {
+    ev.preventDefault();
+    errorEl.textContent = "";
+    var value = (emailInput.value || "").trim().toLowerCase();
+    if (!value) return;
+    var hash = await sha256Hex(value);
+    if (hash === ALLOWED_HASH) {
+      try { localStorage.setItem(STORAGE_KEY, "1"); } catch (e) {}
+      showInner();
+    } else {
+      errorEl.textContent = "Diese Seite ist aktuell nur für die Projektverantwortliche zugänglich.";
+    }
+  });
+
+  logoutBtn.addEventListener("click", function () {
+    try { localStorage.removeItem(STORAGE_KEY); } catch (e) {}
+    emailInput.value = "";
+    showGate();
+  });
+})();
+</script>
+</body>
+</html>
