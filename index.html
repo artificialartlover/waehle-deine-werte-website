@@ -70,7 +70,7 @@
     font-weight: bold;
     margin-bottom: 6px;
   }
-  input[type="email"] {
+  input[type="password"] {
     width: 100%;
     padding: 12px 14px;
     font-size: 0.95rem;
@@ -81,7 +81,7 @@
     color: var(--text);
     margin-bottom: 14px;
   }
-  input[type="email"]:focus {
+  input[type="password"]:focus {
     outline: 2px solid var(--text);
     outline-offset: 1px;
   }
@@ -151,9 +151,9 @@
       <h1>Diese Seite ist noch im Aufbau</h1>
       <p>Das Konzept von „Wähle deine Werte&rdquo; wird gerade ausgearbeitet. Der Zugang ist aktuell auf die Projektverantwortliche beschränkt.</p>
       <form id="gate-form" novalidate>
-        <label for="email">E-Mail-Adresse</label>
-        <input type="email" id="email" name="email" placeholder="name@beispiel.de" autocomplete="email" required>
-        <button type="submit">Zugang anfragen</button>
+        <label for="password">Passwort</label>
+        <input type="password" id="password" name="password" placeholder="Passwort eingeben" autocomplete="current-password" required>
+        <button type="submit">Anmelden</button>
         <p class="error" id="error" role="alert"></p>
       </form>
     </div>
@@ -169,21 +169,21 @@
 
 <script>
 (function () {
-  // Zugangsbeschränkung per E-Mail-Adresse.
+  // Zugangsbeschränkung per Passwort.
   //
   // Wichtiger Hinweis: Dies ist eine einfache Zugangsschranke für eine
   // Zwischenseite, KEINE echte Authentifizierung. Der Seitenquelltext ist
   // öffentlich einsehbar (GitHub Pages ist ein rein statisches Hosting ohne
-  // Server-Backend). Der erlaubte Wert liegt hier nur als Hash vor, damit er
+  // Server-Backend). Das Passwort liegt hier nur als Hash vor, damit es
   // nicht im Klartext im Quelltext steht - das schützt aber nicht vor jemandem,
   // der gezielt danach sucht. Für echte Zugriffskontrolle (z.B. bei sensiblen
   // Inhalten) wäre ein Server-Backend nötig.
-  var ALLOWED_HASH = "1dc4b6a313e6011903f6af6518be819c59c476bb40b659a2e24fb1c11c008941";
+  var ALLOWED_HASH = "9fc384b17bd79305667445948769183fe2880f0193b6caebe1a82854f5f5a8a6";
 
   var gate = document.getElementById("gate");
   var inner = document.getElementById("inner");
   var form = document.getElementById("gate-form");
-  var emailInput = document.getElementById("email");
+  var passwordInput = document.getElementById("password");
   var errorEl = document.getElementById("error");
   var logoutBtn = document.getElementById("logout");
   var STORAGE_KEY = "wdw_zugang_ok";
@@ -214,20 +214,20 @@
   form.addEventListener("submit", async function (ev) {
     ev.preventDefault();
     errorEl.textContent = "";
-    var value = (emailInput.value || "").trim().toLowerCase();
+    var value = passwordInput.value || "";
     if (!value) return;
     var hash = await sha256Hex(value);
     if (hash === ALLOWED_HASH) {
       try { localStorage.setItem(STORAGE_KEY, "1"); } catch (e) {}
       showInner();
     } else {
-      errorEl.textContent = "Diese Seite ist aktuell nur für die Projektverantwortliche zugänglich.";
+      errorEl.textContent = "Falsches Passwort.";
     }
   });
 
   logoutBtn.addEventListener("click", function () {
     try { localStorage.removeItem(STORAGE_KEY); } catch (e) {}
-    emailInput.value = "";
+    passwordInput.value = "";
     showGate();
   });
 })();
