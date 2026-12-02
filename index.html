@@ -12,6 +12,8 @@
     --text-soft: #626262;
     --card: #F3F3F1;
     --line: #D7D7D2;
+    --ok: #2E7D32;
+    --warn: #9A6B00;
   }
   * { box-sizing: border-box; }
   html, body {
@@ -121,12 +123,50 @@
   }
   .inner h2 {
     font-size: 1.1rem;
-    margin: 0 0 12px 0;
+    margin: 0 0 4px 0;
   }
-  .inner p {
-    font-size: 0.92rem;
-    line-height: 1.6;
+  .inner .stand {
+    font-size: 0.8rem;
     color: var(--text-soft);
+    margin: 0 0 20px 0;
+  }
+  .statusliste {
+    list-style: none;
+    margin: 0 0 20px 0;
+    padding: 0;
+  }
+  .statusliste li {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    padding: 10px 0;
+    border-bottom: 1px solid var(--line);
+    font-size: 0.9rem;
+  }
+  .statusliste li:last-child {
+    border-bottom: none;
+  }
+  .dot {
+    flex: none;
+    width: 9px;
+    height: 9px;
+    border-radius: 50%;
+    margin-top: 5px;
+    background: var(--ok);
+  }
+  .dot.warn {
+    background: var(--warn);
+  }
+  .statusliste .label {
+    display: block;
+    font-weight: bold;
+    color: var(--text);
+  }
+  .statusliste .detail {
+    display: block;
+    color: var(--text-soft);
+    font-size: 0.85rem;
+    margin-top: 2px;
   }
   .logout {
     background: none;
@@ -138,7 +178,7 @@
     padding: 0;
     width: auto;
     font-weight: normal;
-    margin-top: 20px;
+    margin-top: 4px;
   }
 </style>
 </head>
@@ -159,8 +199,45 @@
     </div>
 
     <div class="card inner" id="inner">
-      <h2>Willkommen zurück</h2>
-      <p>Hier entsteht in Kürze die Projektseite von „Wähle deine Werte&rdquo; &ndash; mit Idee, Ablauf, Methode und aktuellem Projektstand. Diese Zwischenseite ist nur ein Platzhalter, solange das Konzept noch nicht fertig ausgearbeitet ist.</p>
+      <h2>Website-Status</h2>
+      <p class="stand">Stand: 2. Dezember 2026</p>
+      <ul class="statusliste">
+        <li>
+          <span class="dot"></span>
+          <span>
+            <span class="label">Domain aktiv</span>
+            <span class="detail">www.wähle-deine-werte.de ist registriert, DNS bei hosting.de korrekt auf GitHub Pages eingerichtet und erreichbar.</span>
+          </span>
+        </li>
+        <li>
+          <span class="dot"></span>
+          <span>
+            <span class="label">HTTPS aktiviert</span>
+            <span class="detail">Gültiges Zertifikat, „Enforce HTTPS&rdquo; in den GitHub-Pages-Einstellungen eingeschaltet.</span>
+          </span>
+        </li>
+        <li>
+          <span class="dot"></span>
+          <span>
+            <span class="label">Zugangsschutz per Passwort</span>
+            <span class="detail">Diese Zwischenseite ist passwortgeschützt. Aktuell hast nur du Zugang.</span>
+          </span>
+        </li>
+        <li>
+          <span class="dot"></span>
+          <span>
+            <span class="label">Hosting</span>
+            <span class="detail">GitHub Pages, rein statisch (kein Server-Backend, keine laufenden Kosten).</span>
+          </span>
+        </li>
+        <li>
+          <span class="dot warn"></span>
+          <span>
+            <span class="label">Offen: Domain ohne „www&rdquo;</span>
+            <span class="detail">wähle-deine-werte.de ohne vorangestelltes www zeigt noch kein gültiges HTTPS-Zertifikat. Nicht dringend, da der Hauptlink immer mit www verschickt werden sollte.</span>
+          </span>
+        </li>
+      </ul>
       <button type="button" class="logout" id="logout">Zugang zurücksetzen</button>
     </div>
 
