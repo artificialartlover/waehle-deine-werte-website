@@ -100,6 +100,32 @@
     cursor: pointer;
   }
   button:hover { opacity: 0.9; }
+  .cta-btn {
+    display: block;
+    width: 100%;
+    padding: 12px 14px;
+    font-size: 0.95rem;
+    font-family: inherit;
+    font-weight: bold;
+    background: var(--text);
+    color: #FFFFFF;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    text-align: center;
+    text-decoration: none;
+    box-sizing: border-box;
+  }
+  .cta-btn:hover { opacity: 0.9; }
+  .cta-note {
+    text-align: center;
+    color: var(--text-soft);
+    font-size: 0.78rem;
+    margin: 10px 0 0 0;
+  }
+  .card + .card {
+    margin-top: 20px;
+  }
   .error {
     color: #8a2f27;
     font-size: 0.85rem;
@@ -198,6 +224,13 @@
       </form>
     </div>
 
+    <div class="card inner cta" id="cta">
+      <h2>Finde heraus, welche Partei zu deinen Werten passt</h2>
+      <p>Verteile deine Prioritäten auf acht Themenbereiche und beantworte dazu einzelne Fragen, jede gekoppelt an eine echte, namentliche Bundestagsabstimmung. Am Ende siehst du, wie gut dein Werteprofil mit dem dokumentierten Handeln der Parteien übereinstimmt &ndash; inklusive Datenlücken.</p>
+      <a class="btn btn--primary cta-btn" href="https://claude.ai/artifact/YTqR7dnmyfRzUamYfimHib" target="_blank" rel="noopener">Jetzt starten</a>
+      <p class="cta-note">Öffnet den privaten Testlauf in Claude &ndash; nur du bist eingeloggt und siehst ihn, unabhängig von dieser Website.</p>
+    </div>
+
     <div class="card inner" id="inner">
       <h2>Website-Status</h2>
       <p class="stand">Stand: 2. Dezember 2026</p>
@@ -258,6 +291,7 @@
   var ALLOWED_HASH = "9fc384b17bd79305667445948769183fe2880f0193b6caebe1a82854f5f5a8a6";
 
   var gate = document.getElementById("gate");
+  var cta = document.getElementById("cta");
   var inner = document.getElementById("inner");
   var form = document.getElementById("gate-form");
   var passwordInput = document.getElementById("password");
@@ -267,10 +301,12 @@
 
   function showInner() {
     gate.classList.add("hidden");
+    cta.classList.add("visible");
     inner.classList.add("visible");
   }
   function showGate() {
     inner.classList.remove("visible");
+    cta.classList.remove("visible");
     gate.classList.remove("hidden");
   }
 
